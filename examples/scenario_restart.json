@@ -1,0 +1,52 @@
+{
+  "rank": 0,
+  "step": 0,
+  "warmup": 100,
+  "scheduler": {
+    "kind": "linear_decay",
+    "base_lr": 0.001,
+    "warmup_steps": 100,
+    "total_steps": 1000,
+    "min_lr_ratio": 0.0,
+    "version": "sched-linear-v1"
+  },
+  "param_groups": [
+    {"name": "backbone", "lr_scale": 0.1},
+    {"name": "head", "lr_scale": 1.0}
+  ],
+  "checkpoint": {
+    "checkpoint_id": "ckpt-step500",
+    "global_step": 500,
+    "micro_in_accum": 0,
+    "rank": 0,
+    "world_size": 4,
+    "grad_accum_steps": 1,
+    "warmup_steps": 100,
+    "scheduler": {
+      "kind": "linear_decay",
+      "base_lr": 0.001,
+      "warmup_steps": 100,
+      "total_steps": 1000,
+      "min_lr_ratio": 0.0,
+      "version": "sched-linear-v1"
+    },
+    "param_groups": [
+      {"name": "backbone", "lr_scale": 0.1},
+      {"name": "head", "lr_scale": 1.0}
+    ],
+    "config_version": "cfg-v3",
+    "last_event_seq": 0
+  },
+  "restart_events": [
+    {
+      "kind": "restart",
+      "seq": 1,
+      "rank": 0,
+      "local_step": 0,
+      "checkpoint_id": "ckpt-step500",
+      "replay_micro": 0,
+      "restored_config_version": "cfg-v3",
+      "reason": "node_reboot"
+    }
+  ]
+}
